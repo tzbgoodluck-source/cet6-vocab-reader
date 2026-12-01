@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="description" content="六级生词点读本：点词即发音，支持掌握度分组与离线使用。">
+<title>六级 · 点读本</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="六级点读本">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="line1">
+      <div class="brand">六级 · 点读本<span id="total"></span></div>
+      <div class="prog"><span id="pnum">已掌握 0 / 0</span><div class="pbar"><i id="pbar"></i></div></div>
+    </div>
+    <div class="line2">
+      <input id="q" type="search" placeholder="搜索单词或释义…" autocomplete="off" enterkeyhint="search">
+      <div class="chips">
+        <button class="chip on" data-f="0">全部</button>
+        <button class="chip" data-f="2">★★</button>
+        <button class="chip" data-f="3">★★★</button>
+        <button class="chip" data-f="4">★★★★</button>
+        <button class="chip" data-f="new">本批新增</button>
+      </div>
+      <label class="switch"><input type="checkbox" id="quiz"> 自测</label>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="0">待掌握<span class="n" id="c-todo">0</span></button>
+      <button class="tab done" data-tab="2">已掌握<span class="n" id="c-done">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="glist" id="list"></div>
+  <div id="jump"></div>
+</main>
+
+<footer>
+  点单词 = 美音 · 点「英」= 英音 · 右下角标掌握度
+  <a id="reset">重置</a>
+</footer>
+<div id="toast"></div>
+<div id="hint"></div>
+
+<script src="assets/app.js" defer></script>
+<script>
+  // 首页显示总词数（不阻塞渲染）
+  fetch('data/words.json').then(r => r.json()).then(d => {
+    document.getElementById('total').textContent = d.length + ' 词';
+  }).catch(() => {});
+</script>
+</body>
+</html>
